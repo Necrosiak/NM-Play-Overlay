@@ -4,24 +4,31 @@
 > Shows NM-Play lobbies and online players directly on your Switch — no PC needed.
 > Part of the [NetworkMemories](https://network-memories.com) project.
 
+---
+
+> *"Reviving the past, connecting the present."* — NetworkMemories
+
+---
+
 ## What is this?
 
-A Tesla overlay that connects to the NM-Play API and displays:
-- Active lobbies per platform
+A Tesla overlay that connects to the NM-Play relay API and displays:
+- Active lobbies per platform in real time
 - Players online count
 - Server status
 
-Open with the Tesla menu combo (L + R + DPad-Down or ZL + ZR + DPad-Down depending on your config).
+Open with the Tesla menu combo (L + R + DPad-Down).
 
 ## Requirements
 
 - Atmosphere CFW (1.11.1+)
-- Tesla menu (nx-ovlloader + Tesla-Menu installed)
+- Tesla menu (nx-ovlloader + Tesla-Menu)
 - Internet connection on Switch
 
 ## Installation
 
 1. Download `ovl-nm-play.ovl` from [Releases](https://github.com/Necrosiak/NM-Play-Overlay/releases)
+   or copy from `sd_card/switch/.overlays/ovl-nm-play.ovl`
 2. Copy to `sd:/switch/.overlays/ovl-nm-play.ovl`
 3. Open Tesla menu and select NM-Play
 
@@ -34,28 +41,24 @@ Open with the Tesla menu combo (L + R + DPad-Down or ZL + ZR + DPad-Down dependi
 
 ## Build from source
 
-### Requirements
-- devkitPro (devkitA64)
-- libnx
-- libcurl (via devkitPro portlibs)
-
-### Build
 ```bash
 # Install dependencies
 dkp-pacman -S switch-curl switch-mbedtls
 
 # Clone libtesla
-git clone https://github.com/WerWolv/libtesla lib/libtesla
+git clone https://github.com/ITotalJustice/libtesla lib/libtesla
 
-# Build
-make
+# Build (Docker recommended)
+docker run --rm -v "$(pwd):/project" devkitpro/devkita64:20230526 bash -c \
+  "cd /project && make NM_API_HOST=your-server.com NM_API_PORT=18090"
 
-# Output: ovl-nm-play.ovl
+# Convert to overlay
+elf2nro ovl-nm-play.elf ovl-nm-play.ovl
 ```
 
 ## Self-hosting
 
-By default this overlay points to `localhost`. To point to your own NM-Play server:
+By default this overlay points to `localhost`. To use your own NM-Play server:
 
 ```bash
 make NM_API_HOST=your-server.com NM_API_PORT=18090
@@ -65,8 +68,10 @@ make NM_API_HOST=your-server.com NM_API_PORT=18090
 
 | Who | What |
 |-----|------|
+| **NerdHz** | NetworkMemories — Founder, vision & community |
+| **Nekyron** | NetworkMemories — Co-founder, infrastructure & development |
 | [WerWolv](https://github.com/WerWolv) | libtesla & Tesla menu |
-| **Nekyron / NetworkMemories** | NM-Play overlay |
+| [ITotalJustice](https://github.com/ITotalJustice) | libtesla fork (libnx modern compat) |
 
 ## License
 
